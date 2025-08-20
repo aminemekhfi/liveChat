@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1,
+    "username": "Alice",
+    "passwordHash": "$2b$10$abcdef...",
+    "avatar": "/avatars/default.png",
+    "status": "offline"
+  }
+]

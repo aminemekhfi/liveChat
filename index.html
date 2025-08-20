@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Live</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.conversation {
+    width: 400px;
+    height: 300px;
+    border: 1px solid #ccc;
+    background: #fff;
+    padding: 10px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.envoyerMessage {
+    width: 400px;
+    display: flex;
+    gap: 5px;
+}
+
+#zoneMessage {
+    flex: 1;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+#btnEnvoyer {
+    padding: 8px 12px;
+    border: none;
+    background: #007BFF;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#btnEnvoyer:hover {
+    background: #0056b3;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.conversation {
+    width: 400px;
+    height: 300px;
+    border: 1px solid #ccc;
+    background: #fff;
+    padding: 10px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.envoyerMessage {
+    width: 400px;
+    display: flex;
+    gap: 5px;
+}
+
+#zoneMessage {
+    flex: 1;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+#btnEnvoyer {
+    padding: 8px 12px;
+    border: none;
+    background: #007BFF;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#btnEnvoyer:hover {
+    background: #0056b3;
+}
+
+    </style>
+</head>
+<body>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        // pour voir les logs
+        var socket = io();
+        var send = function () {
+            var text = document.getElementById('zoneMessage').value;
+            socket.emit('chat message',text);
+        }
+
+        var receive = function(msg) {
+            var li = document.createElement('li');
+            li.innerText = msg;
+            document.getElementById('messages').appendChild(li);
+        }
+        
+        socket.on('chat message', receive);
+    </script>
+    <div class="chat-container">
+        <div class="conversation" id="conversation">
+            <ul id="messages"></ul>
+        </div>
+        <div class="envoyerMessage">
+            <input type="text" id="zoneMessage" placeholder="Écrire un message...">
+            <button onclick="send()">Envoyer message</button>
+        </div>
+    </div>
+</body>
+</html>
